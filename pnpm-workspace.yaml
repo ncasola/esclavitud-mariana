@@ -1,0 +1,8 @@
+# Este repo nunca tuvo campo `pnpm` en package.json, así que no había ningún
+# script de build autorizado. Se mantiene el mismo comportamiento: todo
+# denegado. Tailwind y sharp siguen funcionando, sólo pierden la ruta nativa.
+# Si alguna de las tres hace falta compilada, es decisión de una persona.
+allowBuilds:
+  '@tailwindcss/oxide': false
+  sharp: false
+  unrs-resolver: false
