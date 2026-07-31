@@ -4,7 +4,6 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 
 export function Hero() {
-  const images = ['fondo1.jpg', 'fondo2.jpg']
   return (
     <section
       id="inicio"
@@ -13,7 +12,7 @@ export function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src={images[Math.floor(Math.random() * images.length)]}
+          src="/fondo1.jpg"
           alt="Virgen María"
           className="h-full w-full object-cover opacity-20"
           width={1000}

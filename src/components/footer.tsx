@@ -1,4 +1,4 @@
-import { Heart, Facebook, Twitter } from 'lucide-react'
+import { ExternalLink, Heart } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -37,7 +37,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-primary-foreground/80 hover:text-primary-foreground inline-flex items-center gap-2 transition-colors"
                 >
-                  <Facebook className="h-5 w-5" />
+                  <ExternalLink className="h-5 w-5" aria-hidden="true" />
                   <span className="text-sm">Síguenos en Facebook</span>
                 </Link>
                 <Link
@@ -46,7 +46,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-primary-foreground/80 hover:text-primary-foreground inline-flex items-center gap-2 transition-colors"
                 >
-                  <Twitter className="h-5 w-5" />
+                  <ExternalLink className="h-5 w-5" aria-hidden="true" />
                   <span className="text-sm">Síguenos en X</span>
                 </Link>
               </div>

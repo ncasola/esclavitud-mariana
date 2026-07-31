@@ -13,3 +13,10 @@ allowBuilds:
 overrides:
   postcss: '>=8.5.25'
   sharp: '>=0.35.3'
+
+# El binding WASM opcional de unrs-resolver declara peers alpha de emnapi,
+# aunque la ruta nativa usada por ESLint instala y funciona con emnapi 1.x.
+peerDependencyRules:
+  allowedVersions:
+    '@emnapi/core': '1'
+    '@emnapi/runtime': '1'

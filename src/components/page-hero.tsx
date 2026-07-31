@@ -11,9 +11,7 @@ export function PageHero({
   description,
   backgroundImage,
 }: PageHeroProps) {
-  const images = ['fondo1.jpg', 'fondo2.jpg']
-  const backgroundImageUrl =
-    backgroundImage || images[Math.floor(Math.random() * images.length)]
+  const backgroundImageUrl = backgroundImage || '/fondo2.jpg'
   return (
     <section className="from-primary/5 via-primary/10 to-primary/5 relative overflow-hidden bg-gradient-to-b pt-32 pb-20">
       {/* Background Image */}
