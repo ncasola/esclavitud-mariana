@@ -1,27 +1,32 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 
-export function CookieConsent() {
-  const [showBanner, setShowBanner] = useState(false)
+const COOKIE_CONSENT_KEY = 'cookie-consent'
+const COOKIE_CONSENT_EVENT = 'cookie-consent-change'
 
-  useEffect(() => {
-    const consent = localStorage.getItem('cookie-consent')
-    if (!consent) {
-      setShowBanner(true)
-    }
-  }, [])
+function subscribe(callback: () => void) {
+  window.addEventListener('storage', callback)
+  window.addEventListener(COOKIE_CONSENT_EVENT, callback)
 
-  const acceptAll = () => {
-    localStorage.setItem('cookie-consent', 'all')
-    setShowBanner(false)
+  return () => {
+    window.removeEventListener('storage', callback)
+    window.removeEventListener(COOKIE_CONSENT_EVENT, callback)
   }
+}
 
-  const acceptNecessary = () => {
-    localStorage.setItem('cookie-consent', 'necessary')
-    setShowBanner(false)
+function getSnapshot() {
+  return localStorage.getItem(COOKIE_CONSENT_KEY) === null
+}
+
+export function CookieConsent() {
+  const showBanner = useSyncExternalStore(subscribe, getSnapshot, () => false)
+
+  const saveConsent = (value: 'all' | 'necessary') => {
+    localStorage.setItem(COOKIE_CONSENT_KEY, value)
+    window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT))
   }
 
   if (!showBanner) return null
@@ -45,7 +50,7 @@ export function CookieConsent() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button
-              onClick={acceptNecessary}
+              onClick={() => saveConsent('necessary')}
               variant="outline"
               size="sm"
               className="bg-transparent"
@@ -53,7 +58,7 @@ export function CookieConsent() {
               Solo necesarias
             </Button>
             <Button
-              onClick={acceptAll}
+              onClick={() => saveConsent('all')}
               size="sm"
               className="bg-primary hover:bg-accent"
             >

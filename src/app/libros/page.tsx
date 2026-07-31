@@ -7,7 +7,7 @@ import { BookModal } from '@/components/book-modal'
 
 import { Info, Grid3x3, List, Download, ExternalLink } from 'lucide-react'
 import Image from 'next/image'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { Button } from '@/components/ui/button'
 
@@ -104,12 +104,10 @@ export default function LibrosPage() {
     null,
   )
   const isMobile = useIsMobile()
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
-
-  // Establecer modo por defecto según el dispositivo
-  useEffect(() => {
-    setViewMode(isMobile ? 'list' : 'grid')
-  }, [isMobile])
+  const [selectedViewMode, setSelectedViewMode] = useState<
+    'grid' | 'list' | null
+  >(null)
+  const viewMode = selectedViewMode ?? (isMobile ? 'list' : 'grid')
 
   return (
     <main className="min-h-screen">
@@ -126,7 +124,7 @@ export default function LibrosPage() {
           <div className="mx-auto mb-8 flex max-w-7xl justify-end">
             <div className="bg-card border-border/50 inline-flex items-center gap-1 rounded-lg border p-1 shadow-sm">
               <button
-                onClick={() => setViewMode('grid')}
+                onClick={() => setSelectedViewMode('grid')}
                 className={`rounded-md p-2.5 transition-all duration-200 ${
                   viewMode === 'grid'
                     ? 'bg-accent text-accent-foreground shadow-sm'
@@ -137,7 +135,7 @@ export default function LibrosPage() {
                 <Grid3x3 className="h-5 w-5" />
               </button>
               <button
-                onClick={() => setViewMode('list')}
+                onClick={() => setSelectedViewMode('list')}
                 className={`rounded-md p-2.5 transition-all duration-200 ${
                   viewMode === 'list'
                     ? 'bg-accent text-accent-foreground shadow-sm'
